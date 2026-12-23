@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Volleyball Highlights</title>
+  <meta name="description" content="Volleyball highlight reel — spikes, blocks, aces and digs." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Dela+Gothic+One&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏐</text></svg>" />
+</head>
+<body>
+  <!-- NAV -->
+  <header class="nav">
+    <a class="nav__logo" href="#top">
+      <span class="ball" aria-hidden="true"></span>
+      <span id="navName">HIGHLIGHTS</span>
+    </a>
+    <nav class="nav__links">
+      <a href="#reel">Reel</a>
+      <a href="#stats">Stats</a>
+      <a id="channelLink" href="#" target="_blank" rel="noopener">YouTube ↗</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero__burst" aria-hidden="true"></div>
+    <div class="hero__halftone" aria-hidden="true"></div>
+    <div class="hero__number" id="heroNumber" aria-hidden="true">10</div>
+
+    <div class="hero__content">
+      <p class="hero__kicker"><span>CHAPTER 01</span> — <span id="heroTeam">2026 SEASON</span></p>
+      <h1 class="hero__title">
+        <span class="line line--1">NEVER</span>
+        <span class="line line--2">LET IT</span>
+        <span class="line line--3">DROP<em>!!</em></span>
+      </h1>
+      <p class="hero__tagline" id="heroTagline">Every jump. Every block. Every point that mattered.</p>
+      <div class="hero__meta">
+        <div class="tag tag--player"><b id="heroName">YOUR NAME</b><small id="heroPosition">Outside Hitter</small></div>
+        <a class="btn" href="#reel"><span>WATCH THE REEL</span></a>
+      </div>
+    </div>
+
+    <div class="sfx sfx--1" aria-hidden="true">ドンッ</div>
+    <div class="sfx sfx--2" aria-hidden="true">跳べ!</div>
+    <div class="hero__ball" aria-hidden="true"><span class="ball ball--big"></span></div>
+    <div class="hero__net" aria-hidden="true"></div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <span>SPIKE ✦ BLOCK ✦ ACE ✦ DIG ✦ SET ✦ RALLY ✦ ドン ✦ バシッ ✦ </span>
+      <span>SPIKE ✦ BLOCK ✦ ACE ✦ DIG ✦ SET ✦ RALLY ✦ ドン ✦ バシッ ✦ </span>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <section class="stats" id="stats">
+    <div class="stats__grid" id="statsGrid"></div>
+  </section>
+
+  <!-- REEL -->
+  <section class="reel" id="reel">
+    <div class="section-head">
+      <h2><span class="jp">ハイライト</span>HIGHLIGHT REEL</h2>
+      <div class="filters" id="filters" role="tablist" aria-label="Filter highlights"></div>
+    </div>
+    <div class="panels" id="panels"></div>
+    <p class="empty" id="empty" hidden>No highlights in this category yet. Go get one. 🏐</p>
+  </section>
+
+  <footer class="footer">
+    <div class="footer__sfx" aria-hidden="true">つづく…</div>
+    <p>TO BE CONTINUED — next match, next highlight.</p>
+    <p class="footer__small">Made with 🧡 and too many jump serves.</p>
+  </footer>
+
+  <!-- PLAYER MODAL -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal__close" data-close aria-label="Close">✕</button>
+      <div class="modal__video" id="modalVideo"></div>
+      <div class="modal__info">
+        <span class="badge" id="modalBadge"></span>
+        <h3 id="modalTitle"></h3>
+        <p id="modalNote"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/videos.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
