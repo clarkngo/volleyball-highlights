@@ -2,22 +2,18 @@
 
 A manga / sports-anime styled highlight reel, built as a plain static site for **GitHub Pages** (no build step).
 
-## Add or change a video
+## Add new videos
 
-Open [`js/videos.js`](js/videos.js) and add an entry to `HIGHLIGHTS`:
+Every video in the [YouTube playlist](https://www.youtube.com/playlist?list=PLK4sJSsw4V-ecLFSjZknAW9WqOPIDjfNN) shows up on the site. After uploading new ones to that playlist, refresh the list:
 
-```js
-{
-  url: "https://youtu.be/VIDEO_ID",   // any YouTube link format works
-  title: "Cross-court Kill",
-  type: "spike",                      // spike | block | serve | dig | set | rally
-  date: "2026-12-20",
-  note: "Short caption under the title.",
-  featured: true,                     // optional: the big panel (use on one video)
-},
+```bash
+python3 scripts/sync_playlist.py
+git commit -am "Sync playlist" && git push
 ```
 
-Your name, jersey number, position and playlist link are in `PLAYER` at the top of the same file.
+The script needs no API key or extra packages. It reads the playlist, sorts each video into a category from its title (spike, block, set, dig, ace, team, crew, game) and rewrites [`js/videos.js`](js/videos.js).
+
+Name, jersey number, position and the featured video are set at the top of [`scripts/sync_playlist.py`](scripts/sync_playlist.py).
 
 ## Publish on GitHub Pages
 

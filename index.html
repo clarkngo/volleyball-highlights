@@ -68,10 +68,19 @@
   <section class="reel" id="reel">
     <div class="section-head">
       <h2><span class="jp">ハイライト</span>HIGHLIGHT REEL</h2>
-      <div class="filters" id="filters" role="tablist" aria-label="Filter highlights"></div>
+      <label class="search">
+        <span aria-hidden="true">🔍</span>
+        <input id="search" type="search" placeholder="Search: setter, Megan, March 2024…" aria-label="Search highlights" />
+      </label>
     </div>
+    <div class="toolbar">
+      <div class="filters" id="filters" role="tablist" aria-label="Filter by play type"></div>
+      <div class="filters filters--years" id="years" role="tablist" aria-label="Filter by year"></div>
+    </div>
+    <p class="result-count" id="resultCount"></p>
     <div class="panels" id="panels"></div>
-    <p class="empty" id="empty" hidden>No highlights in this category yet. Go get one. 🏐</p>
+    <p class="empty" id="empty" hidden>No highlights match that. Go make one. 🏐</p>
+    <div class="more-wrap"><button class="btn btn--more" id="more" hidden><span>MORE!!</span></button></div>
   </section>
 
   <footer class="footer">

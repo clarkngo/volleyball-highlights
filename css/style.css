@@ -381,7 +381,7 @@ img { display: block; max-width: 100%; }
 .section-head {
   display: flex; flex-wrap: wrap; gap: 24px;
   align-items: flex-end; justify-content: space-between;
-  margin-bottom: 44px;
+  margin-bottom: 28px;
 }
 .section-head h2 {
   margin: 0;
@@ -418,6 +418,32 @@ img { display: block; max-width: 100%; }
 .chip:hover { transform: skewX(-10deg) translateY(-2px); box-shadow: 5px 5px 0 var(--ink); }
 .chip[aria-selected="true"] { background: var(--ink); color: var(--orange); }
 .chip small { font-family: var(--body); font-weight: 800; font-size: .7rem; margin-left: 4px; opacity: .7; }
+
+.search {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 14px;
+  min-width: min(360px, 100%);
+  background: var(--white);
+  border: 4px solid var(--ink);
+  box-shadow: var(--shadow);
+  transform: skewX(-8deg);
+}
+.search > * { transform: skewX(8deg); }
+.search input {
+  flex: 1; border: 0; outline: 0; background: transparent;
+  font: 600 1rem var(--body); color: var(--ink);
+  padding: 6px 0;
+}
+.toolbar { display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
+.filters--years .chip { font-size: 1rem; padding: 5px 13px; background: var(--paper-2); }
+.filters--years .chip[aria-selected="true"] { background: var(--orange); color: var(--ink); }
+.result-count {
+  font-family: var(--display); font-size: 1.15rem; letter-spacing: .1em;
+  margin: 0 0 26px; color: var(--orange-deep);
+}
+.more-wrap { text-align: center; margin-top: 56px; }
+.btn--more { font: inherit; font-family: var(--display); font-size: 2rem; cursor: pointer; }
+.btn--more[hidden] { display: none; }
 
 /* manga page grid */
 .panels {
