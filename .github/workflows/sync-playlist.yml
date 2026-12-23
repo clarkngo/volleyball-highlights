@@ -1,0 +1,43 @@
+name: Sync YouTube playlist
+
+on:
+  schedule:
+    - cron: "17 13 * * *"   # every day at 13:17 UTC (5:17 AM Pacific)
+  workflow_dispatch:          # lets you run it any time from the Actions tab
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: sync-playlist
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pull latest videos from the playlist
+        run: python3 scripts/sync_playlist.py
+
+      - name: Commit and republish if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- js/videos.js; then
+            echo "No new videos."
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add js/videos.js
+          git commit -m "Sync playlist: $(date -u +%Y-%m-%d)"
+          git push
+          # pushes made by the Actions token don't always start a Pages build, so ask for one
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

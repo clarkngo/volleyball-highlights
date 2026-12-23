@@ -4,7 +4,9 @@ A manga / sports-anime styled highlight reel, built as a plain static site for *
 
 ## Add new videos
 
-Every video in the [YouTube playlist](https://www.youtube.com/playlist?list=PLK4sJSsw4V-ecLFSjZknAW9WqOPIDjfNN) shows up on the site. After uploading new ones to that playlist, refresh the list:
+Every video in the [YouTube playlist](https://www.youtube.com/playlist?list=PLK4sJSsw4V-ecLFSjZknAW9WqOPIDjfNN) shows up on the site. **This happens automatically:** a GitHub Action ([`.github/workflows/sync-playlist.yml`](.github/workflows/sync-playlist.yml)) checks the playlist every day and republishes the site when there's something new.
+
+Want it now instead of tomorrow? Go to the repo's **Actions** tab → **Sync YouTube playlist** → **Run workflow**. Or run it yourself:
 
 ```bash
 python3 scripts/sync_playlist.py
